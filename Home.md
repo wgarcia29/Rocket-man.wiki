@@ -1,1 +1,2 @@
-Welcome to the Rocket-man wiki!
+Isaacs "SettingActivity.java" and "activity_setting.xml"
+
