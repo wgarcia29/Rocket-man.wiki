@@ -1,2 +1,2 @@
-ISAAC : "SettingActivity.java" and "activity_setting.xml"
+ISAAC : "SettingActivity.java" && "activity_setting.xml"
 
