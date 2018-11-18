@@ -1,74 +1,53 @@
-SettingActivity.java
+activity_settings.xml
 
 ```android
-package com.example.student.rocket_ride;
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="10dp"
+    android:orientation="vertical"
+    tools:context=".SettingsActivity">
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.support.design.widget.FloatingActionButton;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.SwitchCompat;
-import android.support.v7.widget.Toolbar;
-import android.view.View;
-import android.widget.Button;
+    <!--<android.support.design.widget.AppBarLayout-->
+        <!--android:layout_width="match_parent"-->
+        <!--android:layout_height="wrap_content"-->
+        <!--android:theme="@style/AppTheme.AppBarOverlay">-->
 
-public class SettingsActivity extends AppCompatActivity {
+    <!--</android.support.design.widget.AppBarLayout>-->
 
-    SwitchCompat musicSwitch, soundSwitch, thirdSwitch;
+    <!--<include layout="@layout/content_settings" />-->
+    <!--<Button-->
+        <!--android:id="@+id/musicButton"-->
+        <!--android:layout_width="wrap_content"-->
+        <!--android:layout_height="wrap_content"-->
+        <!--android:text= "Music" />-->
 
-    boolean musicState, soundState, thirdState;
+    <!--<Button-->
+        <!--android:id="@+id/soundButton"-->
+        <!--android:layout_width="wrap_content"-->
+        <!--android:layout_height="wrap_content"-->
+        <!--android:text="Sound" />-->
+    <!---->
+    <android.support.v7.widget.SwitchCompat
+        android:layout_width="match_parent"
+        android:text="Music"
+        android:id="@+id/musicSwitch"
+        android:layout_height="50dp" />
 
-    SharedPreferences preferences;
+    <android.support.v7.widget.SwitchCompat
+        android:layout_width="match_parent"
+        android:text="Sound"
+        android:id="@+id/soundSwitch"
+        android:layout_height="50dp" />
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_settings);
+    <android.support.v7.widget.SwitchCompat
+        android:layout_width="match_parent"
+        android:text="Option 3"
+        android:id="@+id/thirdSwitch"
+        android:layout_height="50dp" />
 
-        preferences = getSharedPreferences("PREFS", 0);
-        musicState = preferences.getBoolean("musicSwitch", false);
-        soundState = preferences.getBoolean("soundSwitch", false);
-        thirdState = preferences.getBoolean("thirdSwitch", false);
-
-        musicSwitch = (SwitchCompat) findViewById(R.id.musicSwitch);
-        soundSwitch = (SwitchCompat) findViewById(R.id.soundSwitch);
-        thirdSwitch = (SwitchCompat) findViewById(R.id.thirdSwitch);
-
-        musicSwitch.setChecked(musicState);
-        soundSwitch.setChecked(soundState);
-        thirdSwitch.setChecked(thirdState);
-
-        musicSwitch.setOnClickListener(new View.OnClickListener(){
-            @Override
-            public void onClick(View v) {
-                musicState = !musicState;
-                musicSwitch.setChecked(musicState);
-                SharedPreferences.Editor editor = preferences.edit();
-                editor.putBoolean("music_Switch", musicState);
-                editor.apply();
-            }
-        });
-        soundSwitch.setOnClickListener(new View.OnClickListener(){
-            @Override
-            public void onClick(View v) {
-                soundState = !soundState;
-                soundSwitch.setChecked(soundState);
-                SharedPreferences.Editor editor = preferences.edit();
-                editor.putBoolean("sound_Switch", soundState);
-                editor.apply();
-            }
-        });
-        thirdSwitch.setOnClickListener(new View.OnClickListener(){
-            @Override
-            public void onClick(View v) {
-                thirdState = !thirdState;
-                thirdSwitch.setChecked(thirdState);
-                SharedPreferences.Editor editor = preferences.edit();
-                editor.putBoolean("third_Switch", thirdState);
-                editor.apply();
-            }
-        });
-    }
-}
+</LinearLayout>
 ```
