@@ -1,2 +1,0 @@
-ISAAC : "SettingActivity.java"
-
